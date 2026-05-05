@@ -1,0 +1,11 @@
+# Test/workspace directories
+*-workspace/
+iteration-*/
+
+# Mac
+.DS_Store
+
+# Temporary files
+*.swp
+*.swo
+*~

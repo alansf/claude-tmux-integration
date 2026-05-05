@@ -1,0 +1,113 @@
+{
+  "skill_name": "claude-tmux-integration",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "hey i use tmux and i want my tabs to show when claude is working vs when its idle. i'm running multiple claude instances in different windows for different projects. can you set that up?",
+      "expected_output": "Creates multi-instance aware hook script at ~/.claude/hooks/tmux-tab-style.sh that uses window IDs and project names, configures hooks in settings.json, tests the integration showing project-specific window names",
+      "files": [],
+      "assertions": [
+        {
+          "name": "hook_script_created",
+          "description": "Hook script exists at ~/.claude/hooks/tmux-tab-style.sh"
+        },
+        {
+          "name": "hook_script_executable",
+          "description": "Hook script has executable permissions"
+        },
+        {
+          "name": "hook_uses_window_id",
+          "description": "Hook script uses 'tmux display-message -p #{window_id}' to identify the specific window"
+        },
+        {
+          "name": "hook_targets_specific_window",
+          "description": "Hook script uses 'tmux rename-window -t $WINDOW_ID' and 'tmux set-window-option -t $WINDOW_ID' instead of operating on current window"
+        },
+        {
+          "name": "hook_includes_project_name",
+          "description": "Hook script extracts and includes project name from PWD in window titles"
+        },
+        {
+          "name": "hook_uses_window_status_style",
+          "description": "Hook script uses 'window-status-style' instead of 'window-status-current-style' for persistent styling"
+        },
+        {
+          "name": "settings_hooks_configured",
+          "description": "settings.json has hooks configured for TaskCreated, TaskCompleted, and TeammateIdle events"
+        },
+        {
+          "name": "multi_instance_awareness_explained",
+          "description": "Setup explanation mentions multiple instances and how each instance updates its own window"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want to integrate claude code with tmux. I work on 3 different projects simultaneously, each in its own tmux window with its own claude instance. can you make it so i can see which claude is busy and which is waiting for me? also that popup thing sounds useful",
+      "expected_output": "Creates multi-instance hook script, configures hooks in settings.json, adds tmux popup keybinding (with correct md5/md5sum for the OS), explains the per-project workflow, tests both features",
+      "files": [],
+      "assertions": [
+        {
+          "name": "hook_script_multi_instance_aware",
+          "description": "Hook script properly targets specific windows using window IDs"
+        },
+        {
+          "name": "hook_script_includes_project_names",
+          "description": "Hook script includes project-specific identifiers in window names"
+        },
+        {
+          "name": "settings_hooks_configured",
+          "description": "settings.json has hooks configured correctly"
+        },
+        {
+          "name": "tmux_conf_updated",
+          "description": "tmux.conf has the popup keybinding added"
+        },
+        {
+          "name": "popup_uses_correct_md5_command",
+          "description": "Popup configuration uses 'md5' (macOS) or 'md5sum' (Linux) based on OS detection"
+        },
+        {
+          "name": "multi_instance_workflow_explained",
+          "description": "Response explains how multiple Claude instances work independently and shows example of monitoring 3 projects"
+        },
+        {
+          "name": "tmux_config_reloaded",
+          "description": "Instructions or evidence that tmux config was reloaded with 'tmux source-file'"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "i'm on macos running tmux. i want to set up hooks so each of my claude sessions (i run 4 at once in different dirs) updates its own tmux window name with what it's doing. frontend, backend, docs, and infra projects",
+      "expected_output": "Creates multi-instance hook script with macOS compatibility (md5 not md5sum), configures hooks, explains per-project setup, handles macOS-specific considerations, tests with example project names",
+      "files": [],
+      "assertions": [
+        {
+          "name": "hook_script_multi_instance_aware",
+          "description": "Hook script targets specific windows and includes project names"
+        },
+        {
+          "name": "hook_script_executable",
+          "description": "Hook script has executable permissions"
+        },
+        {
+          "name": "settings_hooks_configured",
+          "description": "settings.json has hooks configured correctly"
+        },
+        {
+          "name": "macos_compatibility",
+          "description": "Setup acknowledges macOS environment and uses 'md5' command (not md5sum) in any scripts or examples"
+        },
+        {
+          "name": "four_instances_explained",
+          "description": "Response acknowledges the 4-instance use case and explains how frontend/backend/docs/infra projects will each have independent window names"
+        },
+        {
+          "name": "example_window_names_shown",
+          "description": "Response shows example window names like '🤖 frontend: Working', '🤖 backend: Idle', etc."
+        }
+      ]
+    }
+  ]
+}
